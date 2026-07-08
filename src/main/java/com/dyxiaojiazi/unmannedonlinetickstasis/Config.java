@@ -1,22 +1,22 @@
 package com.dyxiaojiazi.unmannedonlinetickstasis;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import org.apache.commons.lang3.StringUtils;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
 
 public class Config {
-    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SERVER_CONFIG;
+    public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SERVER_CONFIG;
 
-    public static final ForgeConfigSpec.BooleanValue ENABLE_PAUSE;
-    public static final ForgeConfigSpec.IntValue DELAY_SECONDS;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> COMMAND_WHITELIST;
+    public static final ModConfigSpec.BooleanValue ENABLE_PAUSE;
+    public static final ModConfigSpec.IntValue DELAY_SECONDS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> COMMAND_WHITELIST;
 
-    private static List<Pattern> whitelistPatterns = new ArrayList<>();
+    private static final List<Pattern> whitelistPatterns = new ArrayList<>();
+    private static volatile boolean patternsBuilt = false;
 
     static {
         BUILDER.push("Pause Settings");
@@ -32,20 +32,17 @@ public class Config {
         BUILDER.push("Command Whitelist");
         COMMAND_WHITELIST = BUILDER
                 .comment("List of commands that can be executed from console while the server is paused. Supports wildcard '*' at the end. Example: [\"say\", \"list\", \"stop\"]")
-                .defineList("commandWhitelist", List.of("say", "list", "stop"), Config::validateCommandEntry);
+                .defineList("commandWhitelist", List.of("say", "list", "stop"), null, Config::validateCommandEntry);
         BUILDER.pop();
 
         SERVER_CONFIG = BUILDER.build();
-
-        // 编译通配符为正则表达式
-        updatePatterns();
     }
 
     private static boolean validateCommandEntry(Object obj) {
         return obj instanceof String && !((String) obj).isEmpty();
     }
 
-    public static void updatePatterns() {
+    public static synchronized void updatePatterns() {
         whitelistPatterns.clear();
         List<? extends String> list = COMMAND_WHITELIST.get();
         for (String entry : list) {
@@ -58,7 +55,15 @@ public class Config {
         }
     }
 
+    private static void ensurePatternsBuilt() {
+        if (!patternsBuilt) {
+            updatePatterns();
+            patternsBuilt = true;
+        }
+    }
+
     public static boolean isCommandWhitelisted(String command) {
+        ensurePatternsBuilt();
         if (whitelistPatterns.isEmpty()) return false;
         for (Pattern pattern : whitelistPatterns) {
             if (pattern.matcher(command).matches()) {

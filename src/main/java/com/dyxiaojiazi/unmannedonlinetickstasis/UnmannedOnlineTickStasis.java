@@ -1,12 +1,11 @@
 package com.dyxiaojiazi.unmannedonlinetickstasis;
 
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(UnmannedOnlineTickStasis.MODID)
@@ -16,15 +15,11 @@ public class UnmannedOnlineTickStasis {
 
     private static boolean paused = false;
 
-    @SuppressWarnings("deprecation") // 忽略过时API警告（FMLJavaModLoadingContext.get 和 ModLoadingContext.get）
-    public UnmannedOnlineTickStasis() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public UnmannedOnlineTickStasis(IEventBus modEventBus, ModContainer modContainer) {
 
-        // 注册配置（ModLoadingContext.get() 已过时，但1.20.1中仍可用）
-        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, Config.SERVER_CONFIG);
+        modContainer.registerConfig(ModConfig.Type.SERVER, Config.SERVER_CONFIG);
 
-        // 注册事件监听
-        MinecraftForge.EVENT_BUS.register(new EventHandler());
+        NeoForge.EVENT_BUS.register(new EventHandler());
 
         LOGGER.info("Unmanned Online Tick Stasis initialized.");
     }

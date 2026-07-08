@@ -1,10 +1,9 @@
 modLoader="javafml"
-loaderVersion="[47,)"
+loaderVersion="[2,)"
 license="All rights reserved"
 
 [[mods]]
 modId="unmannedonlinetickstasis"
-side="SERVER"   # 可选，仅服务端
 version="${file.jarVersion}"
 displayName="Unmanned Online Tick Stasis"
 displayURL="https://github.com/DY-XiaoJiaZi/UnmannedOnlineTickStasis"
@@ -21,15 +20,18 @@ Features:
 """
 
 [[dependencies.unmannedonlinetickstasis]]
-modId="forge"
+modId="neoforge"
 mandatory=true
-versionRange="[47,)"
+versionRange="[21.1,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.unmannedonlinetickstasis]]
 modId="minecraft"
 mandatory=true
-versionRange="[1.20,1.21)"
+versionRange="[1.21.1,1.22)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config = "unmannedonlinetickstasis.mixins.json"
