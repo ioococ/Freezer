@@ -1,4 +1,4 @@
-package com.dyxiaojiazi.unmannedonlinetickstasis;
+package onei.freezer;
 
 
 import net.neoforged.neoforge.common.ModConfigSpec;

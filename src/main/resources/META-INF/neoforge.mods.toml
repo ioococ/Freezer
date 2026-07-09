@@ -3,30 +3,29 @@ loaderVersion="[2,)"
 license="All rights reserved"
 
 [[mods]]
-modId="unmannedonlinetickstasis"
+modId="freezer"
 version="${file.jarVersion}"
-displayName="Unmanned Online Tick Stasis"
-displayURL="https://github.com/DY-XiaoJiaZi/UnmannedOnlineTickStasis"
-logoFile="unmannedonlinetickstasis/icon.png"
-credits="DY_XiaoJiaZi"
-authors="DY_XiaoJiaZi"
+displayName="Freezer"
+logoFile="freezer/icon.png"
+credits="Onei"
+authors="Onei"
 description="""
 When no players are online, this mod freezes the server's time flow, pausing almost all in-game activities. Upon a player's arrival, the server seamlessly resumes to its pre-pause state.
 Features:
 - Pause world updates, entity movement, random ticks, and redstone devices.
 - Record and restore world time and entity states (optional).
-- Configurable delay and command whitelist for console.
+- Command configurable delay for console.
 - Multilingual (English & Chinese).
 """
 
-[[dependencies.unmannedonlinetickstasis]]
+[[dependencies.freezer]]
 modId="neoforge"
 mandatory=true
 versionRange="[21.1,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.unmannedonlinetickstasis]]
+[[dependencies.freezer]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.21.1,1.22)"

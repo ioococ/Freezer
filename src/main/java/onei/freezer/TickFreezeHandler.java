@@ -1,4 +1,4 @@
-package com.dyxiaojiazi.unmannedonlinetickstasis;
+package onei.freezer;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.TickRateManager;
@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-@EventBusSubscriber(modid = UnmannedOnlineTickStasis.MODID)
+@EventBusSubscriber(modid = Freezer.MODID)
 public class TickFreezeHandler {
 
     private static boolean frozen = false;
@@ -30,7 +30,7 @@ public class TickFreezeHandler {
         if (server.getPlayerCount() == 0 && !tickRateManager.isFrozen()) {
             tickRateManager.setFrozen(true);
             frozen = true;
-            UnmannedOnlineTickStasis.LOGGER.info("Server started with no players. Server tick frozen.");
+            Freezer.LOGGER.info("Server started with no players. Server tick frozen.");
         }
     }
 
@@ -50,7 +50,7 @@ public class TickFreezeHandler {
         if (tickRateManager.isFrozen() && frozen) {
             tickRateManager.setFrozen(false);
             frozen = false;
-            UnmannedOnlineTickStasis.LOGGER.info("Player joined. Server tick resumed.");
+            Freezer.LOGGER.info("Player joined. Server tick resumed.");
         }
     }
 
@@ -72,7 +72,7 @@ public class TickFreezeHandler {
             else {
                 // 将配置的秒数转换为毫秒，并加上当前的真实系统时间
                 freezeTime = System.currentTimeMillis() + (delay * 1000L);
-                UnmannedOnlineTickStasis.LOGGER.info("Last player left. Server will pause in {} seconds.", delay);
+                Freezer.LOGGER.info("Last player left. Server will pause in {} seconds.", delay);
             }
         }
     }
@@ -98,7 +98,7 @@ public class TickFreezeHandler {
         if (!tickRateManager.isFrozen()) {
             tickRateManager.setFrozen(true);
             frozen = true;
-            UnmannedOnlineTickStasis.LOGGER.info("Server is empty. Server tick frozen.");
+            Freezer.LOGGER.info("Server is empty. Server tick frozen.");
         }
     }
 }

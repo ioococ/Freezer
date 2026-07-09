@@ -1,4 +1,4 @@
-package com.dyxiaojiazi.unmannedonlinetickstasis;
+package onei.freezer;
 
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -7,15 +7,14 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
-@Mod(UnmannedOnlineTickStasis.MODID)
-public class UnmannedOnlineTickStasis {
-    public static final String MODID = "unmannedonlinetickstasis";
+@Mod(Freezer.MODID)
+public class Freezer {
+    public static final String MODID = "freezer";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public UnmannedOnlineTickStasis(IEventBus modEventBus, ModContainer modContainer) {
+    public Freezer(IEventBus modEventBus, ModContainer modContainer) {
 
         modContainer.registerConfig(ModConfig.Type.SERVER, Config.SERVER_CONFIG);
 
-        LOGGER.info("Unmanned Online Tick Stasis initialized.");
     }
 }

@@ -1,0 +1,6 @@
+{
+  "commands.freezer.set.success": "§a[UOTS] Successfully changed the delay freeze time to: %s seconds.",
+  "commands.freezer.state.frozen": "§cFROZEN",
+  "commands.freezer.state.running": "§aRUNNING",
+  "commands.freezer.status.info": "§e[UOTS] Current Status: %s §e| Target Config Delay: %s seconds"
+}

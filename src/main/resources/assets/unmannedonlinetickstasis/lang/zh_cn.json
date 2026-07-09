@@ -1,6 +1,0 @@
-{
-  "commands.uots.set.success": "§a[UOTS] 成功将延迟冻结时间实时修改为: %s 秒。",
-  "commands.uots.state.frozen": "§c已冻结 (FROZEN)",
-  "commands.uots.state.running": "§a运行中 (RUNNING)",
-  "commands.uots.status.info": "§e[UOTS] 当前状态: %s §e| 目标配置延迟: %s 秒"
-}
