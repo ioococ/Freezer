@@ -1,11 +1,6 @@
 {
-  "message.unmannedonlinetickstasis.paused_console": "服务器已暂停（无玩家在线）。",
-  "message.unmannedonlinetickstasis.resumed_console": "服务器已恢复（玩家上线）。",
-  "message.unmannedonlinetickstasis.paused_chat": "服务器因无玩家在线而暂停。",
-  "message.unmannedonlinetickstasis.resumed_chat": "服务器已恢复。欢迎回来！",
-  "message.unmannedonlinetickstasis.command_blocked": "服务器暂停期间不允许使用该命令。",
-
-  "config.unmannedonlinetickstasis.enablePause": "启用暂停",
-  "config.unmannedonlinetickstasis.delaySeconds": "暂停延迟（秒）",
-  "config.unmannedonlinetickstasis.commandWhitelist": "命令白名单"
+  "commands.uots.set.success": "§a[UOTS] 成功将延迟冻结时间实时修改为: %s 秒。",
+  "commands.uots.state.frozen": "§c已冻结 (FROZEN)",
+  "commands.uots.state.running": "§a运行中 (RUNNING)",
+  "commands.uots.status.info": "§e[UOTS] 当前状态: %s §e| 目标配置延迟: %s 秒"
 }
